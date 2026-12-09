@@ -213,6 +213,7 @@ const AlbumArtwork = ({
     {artwork ? (
       <ImageWithFallback
         src={artwork}
+        unoptimized={artwork.startsWith("/api/spotify/image?")}
         alt={`${title} artwork`}
         fill
         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"

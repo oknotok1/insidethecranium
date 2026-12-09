@@ -15,6 +15,7 @@ interface ImageWithFallbackProps {
   fill?: boolean;
   sizes?: string;
   priority?: boolean;
+  unoptimized?: boolean;
   width?: number;
   height?: number;
 }
@@ -27,6 +28,7 @@ export function ImageWithFallback({
   fill,
   sizes,
   priority = false,
+  unoptimized,
   width,
   height,
 }: ImageWithFallbackProps) {
@@ -64,6 +66,7 @@ export function ImageWithFallback({
         className={className}
         style={style}
         priority={priority}
+        unoptimized={unoptimized}
         onError={handleError}
       />
     );
@@ -80,6 +83,7 @@ export function ImageWithFallback({
         className={className}
         style={style}
         priority={priority}
+        unoptimized={unoptimized}
         onError={handleError}
       />
     );
@@ -97,6 +101,7 @@ export function ImageWithFallback({
       className={className}
       style={style}
       priority={priority}
+      unoptimized={unoptimized}
       onError={handleError}
     />
   );

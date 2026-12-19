@@ -17,6 +17,8 @@ import {
 
 import { useYouTubeSearch } from "@/hooks/useYouTubeSearch";
 
+import { isAllowedSpotifyImageUrl } from "@/lib/spotify-image";
+
 import type { NowPlayingTrack } from "@/types/spotify";
 
 import styles from "./styles.module.scss";
@@ -249,6 +251,7 @@ const PopoverContentInner = ({
             <div className="relative h-32 w-32 overflow-hidden rounded-lg border border-gray-300/50 bg-gray-200 shadow-xl dark:border-white/10 dark:bg-white/8">
               <Image
                 src={track.album.images[0].url}
+                unoptimized={isAllowedSpotifyImageUrl(track.album.images[0].url)}
                 alt={track.album.name}
                 fill
                 sizes="128px"

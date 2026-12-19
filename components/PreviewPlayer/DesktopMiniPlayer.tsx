@@ -9,6 +9,8 @@ import Image from "next/image";
 
 import { usePreviewPlayer } from "@/contexts/PreviewPlayerContext";
 
+import { isAllowedSpotifyImageUrl } from "@/lib/spotify-image";
+
 import { YouTubePlayer } from "./YouTubePlayer";
 
 export function DesktopMiniPlayer() {
@@ -154,6 +156,7 @@ export function DesktopMiniPlayer() {
                 <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg">
                   <Image
                     src={artwork}
+                    unoptimized={isAllowedSpotifyImageUrl(artwork)}
                     alt={currentTrack.album.name}
                     fill
                     className="object-cover"

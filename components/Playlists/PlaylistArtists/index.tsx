@@ -4,6 +4,8 @@ import { useState } from "react";
 
 import Image from "next/image";
 
+import { isAllowedSpotifyImageUrl } from "@/lib/spotify-image";
+
 import type { PlaylistArtist } from "@/types/spotify";
 
 const INITIAL_ARTISTS_SHOWN = 12;
@@ -74,7 +76,7 @@ const ArtistCard = ({ artist }: { artist: PlaylistArtist }) => (
         fill
         sizes="(max-width: 640px) 80px, 96px"
         className="object-cover"
-        unoptimized={!artist.image}
+        unoptimized={!artist.image || isAllowedSpotifyImageUrl(artist.image)}
       />
     </div>
     <div className="w-full truncate px-1 text-xs font-medium text-gray-900 sm:px-2 sm:text-sm dark:text-white">
